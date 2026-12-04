@@ -158,6 +158,8 @@ function showDetail(slug) {
 }
 
 // ---- hash routing: #detail=<slug> and #cat=<category>&chain=<chain>&wl=1 ----
+// #cover=1 shrinks the methodology panel to heading + formula so the board
+// fills the frame (cover screenshot mode; the full panel stays on the page).
 function readHash() {
   const h = location.hash.replace(/^#/, "");
   const params = new URLSearchParams(h);
@@ -167,11 +169,13 @@ function readHash() {
     chain: params.get("chain") || "",
     wl: params.get("wl") === "1",
     sort: params.get("sort") || "",
+    cover: params.get("cover") === "1",
   };
 }
 
 function applyHash() {
   const h = readHash();
+  document.body.classList.toggle("cover", h.cover);
   if (h.cat && [...catSel.options].some((o) => o.value === h.cat)) catSel.value = h.cat;
   if (h.chain && [...chainSel.options].some((o) => o.value === h.chain)) chainSel.value = h.chain;
   if (h.wl) wlEl.checked = true;

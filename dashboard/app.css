@@ -187,4 +187,14 @@ body.detail-open .masthead { padding: 16px 4px 12px; }
 body.detail-open .masthead h1 { font-size: 32px; }
 body.detail-open .masthead .sub { display: none; }
 body.detail-open .masthead .tagline { font-size: 16px; }
+/* Cover capture mode (#cover=1): shrink the methodology panel to its
+   heading + formula line so the board — not the method text — fills the
+   frame. The full panel is one click away on the live page. */
+body.cover .method p:not(.formula), body.cover .method details { display: none; }
+body.cover .method { padding: 10px 16px; margin-bottom: 14px; }
+body.cover .method h2 { margin-bottom: 2px; }
+body.cover .masthead { padding: 16px 4px 12px; }
+body.cover .masthead h1 { font-size: 36px; }
+body.cover .masthead .sub { display: none; }
+body.cover .masthead .tagline { font-size: 17px; }
 footer { margin-top: 22px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 14px; }
